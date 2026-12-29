@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vite config builder with GitHub Pages workflow | vityle</title>
+<meta name="description" content="Pick your options and get a vite.config.js or .ts, matching package scripts and a GitHub Pages workflow. Runs in your browser.">
+<link rel="canonical" href="https://vityle.github.io/">
+<meta property="og:title" content="Vite config builder">
+<meta property="og:description" content="Pick options, get the config, package scripts and a GitHub Pages workflow.">
+<meta property="og:url" content="https://vityle.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23123c36'/%3E%3Cpath d='M12 7H8v18h4M20 7h4v18h-4M14 16h4' fill='none' stroke='%23f7c9a0' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Vite config builder</h1><p>Leave a field empty to keep Vite's default.</p></header>
+<main>
+<form id="form" autocomplete="off">
+  <fieldset><legend>Project</legend>
+    <div class="row"><label for="lang">Config file</label><select id="lang"><option value="ts">vite.config.ts</option><option value="js">vite.config.js</option></select></div>
+    <div class="row"><label for="plugin">Framework plugin</label><select id="plugin"><option value="none">None</option><option value="react">React</option><option value="vue">Vue</option><option value="svelte">Svelte</option></select></div>
+  </fieldset>
+  <fieldset><legend>Where the site lives</legend>
+    <div class="row"><label for="baseMode"><code>base</code></label><select id="baseMode"><option value="default">Site root (default)</option><option value="pages" selected>GitHub Pages</option><option value="custom">Enter a path</option></select></div>
+    <div class="row" data-when="pages"><label for="repo">Repository</label><input id="repo" value="your-name/your-repo" spellcheck="false"></div>
+    <label class="check" data-when="pages"><input type="checkbox" id="customDomain"> Pages uses my own domain</label>
+    <div class="row" data-when="custom"><label for="base">Path</label><input id="base" placeholder="/docs/" spellcheck="false"></div>
+    <div class="row"><label for="branch">Deploy from branch</label><input id="branch" value="main" spellcheck="false"></div>
+  </fieldset>
+  <fieldset><legend>Dev server</legend>
+    <div class="row"><label for="port"><code>server.port</code></label><input id="port" inputmode="numeric" placeholder="5173"></div>
+    <label class="check"><input type="checkbox" id="strictPort"> Stop if that port is taken</label>
+    <label class="check"><input type="checkbox" id="host"> Let other devices on my network connect</label>
+    <label class="check"><input type="checkbox" id="open" checked> Open the browser on start</label>
+    <div class="row" data-open><label for="openPath">Page to open</label><input id="openPath" placeholder="/" spellcheck="false"></div>
+  </fieldset>
+  <fieldset><legend>Build</legend>
+    <div class="row"><label for="outDir"><code>build.outDir</code></label><input id="outDir" placeholder="dist" spellcheck="false"></div>
+    <div class="row"><label for="sourcemap"><code>build.sourcemap</code></label><select id="sourcemap"><option value="false">Off, the default</option><option value="true">Separate files</option><option value="hidden">Separate files, not linked</option><option value="inline">Inside the bundle</option></select></div>
+  </fieldset>
+  <fieldset><legend>Import aliases</legend><div id="aliases"></div><button type="button" id="addAlias">Add alias</button></fieldset>
+  <fieldset><legend>API proxy</legend><div id="proxies"></div><button type="button" id="addProxy">Add proxy</button></fieldset>
+  <button type="button" id="reset">Reset all options</button>
+</form>
+<div class="out">
+  <div class="tabs" role="tablist" aria-label="Files">
+    <button type="button" role="tab" id="t-config" aria-controls="panel" aria-selected="true">vite.config.ts</button>
+    <button type="button" role="tab" id="t-scripts" aria-controls="panel" aria-selected="false" tabindex="-1">package.json</button>
+    <button type="button" role="tab" id="t-workflow" aria-controls="panel" aria-selected="false" tabindex="-1">deploy.yml</button>
+  </div>
+  <div id="panel" role="tabpanel" aria-labelledby="t-config">
+    <p id="where"></p>
+    <pre id="code" tabindex="0" aria-label="File contents"></pre>
+    <div class="acts"><button type="button" id="copy">Copy</button><button type="button" id="save">Download</button><span id="done" role="status"></span></div>
+  </div>
+  <div id="problems" role="status"></div>
+  <ul id="notes"></ul>
+</div>
+</main>
+<footer><p>Option names were checked against the <a href="https://vite.dev/config/">Vite docs</a> for version 8.4 in December 2026. Not affiliated with Vite or GitHub.</p><p>Open source under MIT. <a href="https://github.com/vityle/vityle.github.io">Code and issues on GitHub</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
