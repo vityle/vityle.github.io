@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://vityle.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23123c36'/%3E%3Cpath d='M12 7H8v18h4M20 7h4v18h-4M14 16h4' fill='none' stroke='%23f7c9a0' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>vityle</strong> <span>Build a Vite config and the workflow that publishes your site.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/vityle/vityle.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header><h1>Vite config builder</h1><p>Leave a field empty to keep Vite's default.</p></header>
 <main>
 <form id="form" autocomplete="off">
@@ -57,6 +65,39 @@
   <ul id="notes"></ul>
 </div>
 </main>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is a Vite config?</h2><div>
+<p class="gd-lead">Vite is a tool that runs a web project while you work on it and bundles it for release. It works with no settings at all, but most projects need a few: which folder the site is served from, a plugin for React or Vue, or a way to reach your API during development. Those go in <code>vite.config.js</code> or <code>vite.config.ts</code>.</p>
+<p>Choose your options here and the file is written for you, without the settings that are already the default. You also get matching package scripts and a GitHub Actions workflow that publishes the site to GitHub Pages.</p>
+<h3>Who it’s for</h3>
+<ul><li>Developers publishing a first site on GitHub Pages</li><li>People who see a blank page after deploying</li><li>Anyone who’d rather not search the docs again</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Choose language and plugin</h3><p>TypeScript or JavaScript, with React, Vue, Svelte or nothing.</p></li>
+<li><h3>Say where the site will live</h3><p>For GitHub Pages, enter the repository and the base path is worked out.</p></li>
+<li><h3>Set the rest if you need it</h3><p>Port, aliases, an API proxy, the output folder and sourcemaps.</p></li>
+<li><h3>Copy the three files</h3><p>The config, the package scripts and <code>deploy.yml</code>. Notes under the code tell you what to check.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>A React site on GitHub Pages</h3><p class="gd-l">You enter</p><pre tabindex="0">Plugin: React
+Repository: ana/recipes</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  base: '/recipes/',
+  plugins: [react()],
+})</pre><p>Install with: npm install -D vite @vitejs/plugin-react</p></div>
+<div class="gd-ex"><h3>Why the page was blank</h3><p class="gd-l">You enter</p><pre tabindex="0">Site at ana.github.io/recipes/
+base left at the default “/”</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">The browser looks for /assets/… and finds nothing.
+Set base to /recipes/ and build again.</pre><p>A repository called ana.github.io is served from the root, so it needs no base.</p></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Do I have to change anything on GitHub?</h3>
+<p>Yes. In the repository settings, open Pages and choose GitHub Actions as the source. Also commit your <code>package-lock.json</code>, because the workflow needs it.</p>
+<h3>Will the proxy work on my live site?</h3>
+<p>No. It runs only during development. The live site needs an API address it can reach.</p>
+<h3>Which version is this for?</h3>
+<p>Option names were checked against the Vite 8.4 documentation in December 2026.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>Option names were checked against the <a href="https://vite.dev/config/">Vite docs</a> for version 8.4 in December 2026. Not affiliated with Vite or GitHub.</p><p>Open source under MIT. <a href="https://github.com/vityle/vityle.github.io">Code and issues on GitHub</a></p></footer>
 <script type="module" src="app.js"></script>
 </body>
